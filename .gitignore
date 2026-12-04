@@ -1,0 +1,6 @@
+.venv/
+.docker-config/
+.ansible/
+.DS_Store
+Rapport_*
+rapport/

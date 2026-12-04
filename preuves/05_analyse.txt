@@ -1,0 +1,4 @@
+Efficience CPU (estimation à partir de l'« Elapsed time » de LULESH dans le .out) : le job réserve CPUTime = 8 cœurs × 4 s = 32 s CPU, dont 24 s pour le step srun (8 × 3 s). LULESH ne calcule que 0,68 s par rang, soit environ 5,4 s CPU utiles : environ 17 % de la réservation et 23 % du step. Elapsed étant arrondi à la seconde, ces pourcentages restent approximatifs.
+Le reste du temps est un coût fixe de lancement : chargement de l'environnement, démarrage des 8 conteneurs Apptainer et initialisation MPI/PMIx.
+MaxRSS = 63676K (environ 62 Mo), maximum sur les 8 tâches du step srun (10.50M pour le script batch). Cela fait au plus environ 0,5 Go pour 8 rangs, très loin des 4 Go de --mem ; l'échantillonnage périodique de Slurm peut toutefois sous-estimer ce pic sur un step aussi court.
+À -s 20 (8 000 éléments par rang), le job est donc dominé par le lancement : --mem=4G est surdimensionné, et l'efficience augmenterait avec un problème plus gros ou plus d'itérations.

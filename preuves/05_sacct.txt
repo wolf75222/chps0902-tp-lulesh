@@ -1,0 +1,11 @@
+$ date; whoami; hostname
+Fri Dec  4 17:07:24 CET 2026
+rmdraux
+romeo1
+$ sacct -j 851055 --format=JobID,JobName,AllocCPUS,Elapsed,State,MaxRSS,CPUTime
+JobID           JobName  AllocCPUS    Elapsed      State     MaxRSS    CPUTime 
+------------ ---------- ---------- ---------- ---------- ---------- ---------- 
+851055       lulesh_rm+          8   00:00:04  COMPLETED              00:00:32 
+851055.batch      batch          8   00:00:04  COMPLETED     10.50M   00:00:32 
+851055.exte+     extern          8   00:00:04  COMPLETED      1.50M   00:00:32 
+851055.0      apptainer          8   00:00:03  COMPLETED     63676K   00:00:24 

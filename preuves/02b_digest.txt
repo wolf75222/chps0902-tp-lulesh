@@ -1,0 +1,22 @@
+$ date; whoami; hostname
+Fri Dec  4 17:00:19 CET 2026
+romaindespoulain
+MacBook-Pro-de-Romain.local
+$ docker buildx imagetools inspect ghcr.io/wolf75222/hpc-lulesh:v1.0-rmdraux
+Name:      ghcr.io/wolf75222/hpc-lulesh:v1.0-rmdraux
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:a1c61257a9bc02a68a84410c8fc44800c094b9c199e07acb62d353f99022f850
+           
+Manifests: 
+  Name:        ghcr.io/wolf75222/hpc-lulesh:v1.0-rmdraux@sha256:a5cbea549122812a33f95345a2e269e92e07fb7d272e93cc8b71c29db016d3ae
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/wolf75222/hpc-lulesh:v1.0-rmdraux@sha256:c71ba65396289ad62334d7450f1f8f02c98628e891c4ed114037bdd7b47c100f
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:a5cbea549122812a33f95345a2e269e92e07fb7d272e93cc8b71c29db016d3ae
+    vnd.docker.reference.type:   attestation-manifest
+$ gh api /user/packages/container/hpc-lulesh --jq .html_url
+https://github.com/users/wolf75222/packages/container/package/hpc-lulesh

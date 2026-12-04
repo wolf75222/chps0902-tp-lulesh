@@ -1,0 +1,30 @@
+FROM ubuntu:22.04 AS build
+
+RUN apt-get update -y && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        g++ \
+        git \
+        libopenmpi-dev \
+        make \
+        openmpi-bin && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN git clone --depth 1 --branch 2.0.3 https://github.com/LLNL/LULESH.git /opt/LULESH && \
+    cd /opt/LULESH && make CXX="mpicxx -DUSE_MPI=1" && \
+    mkdir -p /opt/rt/app/bin /opt/rt/usr/bin /opt/rt/usr/lib/x86_64-linux-gnu && \
+    cp /opt/LULESH/lulesh2.0 /opt/rt/app/bin/ && \
+    cp /usr/bin/orted /usr/bin/ssh /opt/rt/usr/bin/ && \
+    cp -a --parents /usr/lib/x86_64-linux-gnu/openmpi/lib /usr/lib/x86_64-linux-gnu/pmix2 /usr/share/openmpi /etc/openmpi /opt/rt && \
+    find /opt/rt -type f -exec ldd {} + 2>/dev/null | awk '/=> \//{print $3}' | sort -u | grep -vE '/(libc|libm|libdl|libpthread|librt|libresolv|libstdc\+\+|libgcc_s|libz)\.so' | xargs -I{} cp -L {} /opt/rt/usr/lib/x86_64-linux-gnu/
+
+FROM ubuntu:22.04 AS runtime
+
+COPY --from=build /opt/rt/ /
+
+ENV OMP_NUM_THREADS=1
+
+ENTRYPOINT ["/app/bin/lulesh2.0"]
+
+CMD ["-s", "10", "-i", "10"]

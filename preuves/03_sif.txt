@@ -1,0 +1,56 @@
+$ date; whoami; hostname
+Fri Dec  4 17:02:33 CET 2026
+rmdraux
+romeo1
+$ romeo_load_x64cpu_env
+Loading x86_64 (no gpu) environment
+Environment loaded. Spack available.
+$ spack load apptainer
+$ export APPTAINER_CACHEDIR=/scratch_p/$USER/.apptainer_cache
+$ export APPTAINER_TMPDIR=/scratch_p/$USER/.apptainer_tmp
+$ mkdir -p $APPTAINER_CACHEDIR $APPTAINER_TMPDIR
+$ cd /scratch_p/$USER
+$ apptainer pull lulesh-$USER.sif docker://ghcr.io/wolf75222/hpc-lulesh:v1.0-$USER
+INFO:    Converting OCI blobs to SIF format
+WARNING: 'nodev' mount option set on /gpfs, it could be a source of failure during build process
+INFO:    Starting build...
+Copying blob sha256:6ab12968cfa0d7b0dca12ae57bf4cc0976d0c56ee9ba83a36a8c82f029e994db
+Copying blob sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028
+Copying config sha256:d95c00d6c9dc0cd61f005cf062055658107c7db7a2f9e4514fec8bc1e79de2af
+Writing manifest to image destination
+2026/12/04 17:02:48  info unpack layer: sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028
+2026/12/04 17:02:50  info unpack layer: sha256:6ab12968cfa0d7b0dca12ae57bf4cc0976d0c56ee9ba83a36a8c82f029e994db
+INFO:    Creating SIF file...
+$ ls -lh /scratch_p/$USER/lulesh-$USER.sif
+-rwxr-xr-x. 1 rmdraux rmdraux 38M Dec  4 17:02 /scratch_p/rmdraux/lulesh-rmdraux.sif
+$ date
+Fri Dec  4 17:03:37 CET 2026
+$ apptainer run /scratch_p/$USER/lulesh-$USER.sif -s 10 -i 5
+Running problem size 10^3 per domain until completion
+Num processors: 1
+Num threads: 1
+Total number of elements: 1000
+
+To run other sizes, use -s <integer>.
+To run a fixed number of iterations, use -i <integer>.
+To run a more or less balanced region set, use -b <integer>.
+To change the relative costs of regions, use -c <integer>.
+To print out progress, use -p
+To write an output file for VisIt, use -v
+See help (-h) for more options
+
+Run completed:  
+   Problem size        =  10 
+   MPI tasks           =  1 
+   Iteration count     =  5 
+   Final Origin Energy = 3.268917e+05 
+   Testing Plane 0 of Energy Array on rank 0:
+        MaxAbsDiff   = 3.410605e-12
+        TotalAbsDiff = 3.414623e-12
+        MaxRelDiff   = 3.694251e-13
+
+
+Elapsed time         =       0.00 (s)
+Grind time (us/z/c)  =  0.7880984 (per dom)  ( 0.7880984 overall)
+FOM                  =  1268.8771 (z/s)
+

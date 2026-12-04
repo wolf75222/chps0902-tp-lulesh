@@ -1,0 +1,31 @@
+$ date; whoami; hostname
+Fri Dec  4 16:58:23 CET 2026
+romaindespoulain
+MacBook-Pro-de-Romain.local
+$ ansible-playbook -i localhost, deploy.yml
+
+PLAY [Publication de l'image LULESH] *******************************************
+
+TASK [Verifier le moteur de conteneur] *****************************************
+ok: [localhost]
+
+TASK [Verifier l'image locale] *************************************************
+ok: [localhost]
+
+TASK [Tag de l'image v1.0-rmdraux] *********************************************
+changed: [localhost]
+
+TASK [Authentification sur ghcr.io] ********************************************
+changed: [localhost]
+
+TASK [Push de l'image] *********************************************************
+changed: [localhost]
+
+TASK [Digest SHA256 de l'image poussee] ****************************************
+ok: [localhost] => {
+    "msg": "sha256:a1c61257a9bc02a68a84410c8fc44800c094b9c199e07acb62d353f99022f850"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,42 @@
+---
+- name: Publication de l'image LULESH
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    user: rmdraux
+    repo: ghcr.io/wolf75222/hpc-lulesh
+  tasks:
+    - name: Verifier le moteur de conteneur
+      ansible.builtin.command: docker info
+      changed_when: false
+
+    - name: Verifier l'image locale
+      community.docker.docker_image_info:
+        name: "hpc-lulesh:v1.0-{{ user }}"
+      register: img
+      failed_when: img.images | length == 0
+
+    - name: Tag de l'image v1.0-{{ user }}
+      community.docker.docker_image_tag:
+        name: "hpc-lulesh:v1.0-{{ user }}"
+        repository:
+          - "{{ repo }}:v1.0-{{ user }}"
+
+    - name: Authentification sur ghcr.io
+      community.docker.docker_login:
+        registry_url: ghcr.io
+        username: wolf75222
+        password: "{{ lookup('ansible.builtin.env', 'GHCR_TOKEN') }}"
+        config_path: "{{ lookup('ansible.builtin.env', 'DOCKER_CONFIG') | default(lookup('ansible.builtin.env', 'HOME') ~ '/.docker', true) }}/config.json"
+      no_log: true
+
+    - name: Push de l'image
+      community.docker.docker_image_push:
+        name: "{{ repo }}"
+        tag: "v1.0-{{ user }}"
+      register: push
+
+    - name: Digest SHA256 de l'image poussee
+      ansible.builtin.debug:
+        msg: "{{ push.image.Descriptor.digest }}"

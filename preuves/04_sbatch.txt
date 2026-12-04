@@ -1,0 +1,10 @@
+$ date; whoami; hostname
+Fri Dec  4 17:05:08 CET 2026
+rmdraux
+romeo1
+$ cd /scratch_p/$USER
+$ sbatch job_romeo.sh
+Submitted batch job 851055
+$ squeue --me
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+            851055   instant lulesh_r  rmdraux  R       0:03      1 romeo-c040
